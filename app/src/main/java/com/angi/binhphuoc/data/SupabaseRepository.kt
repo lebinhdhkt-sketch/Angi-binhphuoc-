@@ -29,7 +29,10 @@ data class Restaurant(
 object SupabaseRepository {
 
     private val baseUrl =
-        BuildConfig.SUPABASE_URL.trimEnd('/')
+    BuildConfig.SUPABASE_URL
+        .trim()
+        .trimEnd('/')
+        .removeSuffix("/rest/v1")
 
     private val apiKey =
         BuildConfig.SUPABASE_KEY
